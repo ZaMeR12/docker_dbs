@@ -1,6 +1,6 @@
 services:
   mariadb:
-    image: mariadb:11.8.2
+    image: mariadb:12.3.4
     container_name: mariadb
     restart: unless-stopped
     environment:
@@ -19,7 +19,7 @@ services:
       - ./backups/mariadb:/backups
 
   mysql:
-    image: mysql:8.0
+    image: mysql:9.7.4.1
     container_name: mysql
     restart: unless-stopped
     environment:
@@ -35,7 +35,7 @@ services:
       - ./backups/mysql:/backups
 
   postgres:
-    image: postgres:17.5
+    image: postgres:19-alpine
     container_name: postgres
     restart: unless-stopped
     environment:
@@ -49,7 +49,7 @@ services:
       - ./backups/postgres:/backups
 
   mongodb:
-    image: mongo:8.0
+    image: mongo:8.3.18
     container_name: mongodb
     restart: unless-stopped
     environment:
@@ -61,7 +61,7 @@ services:
       - mongodb_data:/data/db
 
   mongo-tools:
-    image: mongo:8.0
+    image: mongo:8.3.18
     container_name: mongo-tools
     restart: 'no'
     depends_on:
@@ -71,7 +71,7 @@ services:
       - ./backups/mongodb:/backups
 
   redis:
-    image: redis:8.0
+    image: redis:8.6.10
     container_name: redis
     restart: unless-stopped
     ports:
@@ -81,7 +81,7 @@ services:
     command: ['redis-server', '/usr/local/etc/redis/redis.conf']
 
   adminer:
-    image: adminer:4.8.1
+    image: adminer:6.3.2
     container_name: adminer
     restart: unless-stopped
     ports:
@@ -94,7 +94,7 @@ services:
       ADMINER_DEFAULT_DB_DRIVER: mysql # Adminer supporte plusieurs bases (mysql, pgsql, mongodb, etc.)
 
   redis-commander:
-    image: rediscommander/redis-commander:latest
+    image: ghcr.io/joeferner/redis-commander:1
     container_name: redis-commander
     restart: unless-stopped
     environment:
@@ -105,7 +105,7 @@ services:
       - redis
 
   phpmyadmin:
-    image: phpmyadmin:5.2.2-apache
+    image: phpmyadmin:5.2.3-apache
     container_name: phpmyadmin
     restart: unless-stopped
     environment:
@@ -121,7 +121,7 @@ services:
       - mysql
 
   pgadmin:
-    image: dpage/pgadmin4:9.4
+    image: dpage/pgadmin4:9.20.0
     container_name: pgadmin
     restart: unless-stopped
     environment:
